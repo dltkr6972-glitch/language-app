@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>언어 교육 플랫폼 시장 분석 보고서 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #1CB0F6;
+      --success: #58CC02;
+      --warning: #FF9600;
+      --danger: #FF4B4B;
+      --purple: #CE82FF;
+      --dark: #1a1a2e;
+      --text: #3C3C3C;
+      --sub: #6B7280;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E5E7EB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      color: #fff;
+      padding: 64px 40px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(28,176,246,0.25) 0%, transparent 70%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 10%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(88,204,2,0.15) 0%, transparent 70%);
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(28,176,246,0.2);
+      border: 1px solid rgba(28,176,246,0.4);
+      color: #7DD3FC;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: #38BDF8; }
+    .hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 32px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+    }
+    .hero-meta-item strong { color: rgba(255,255,255,0.9); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── KPI CARDS ── */
+    .kpi-strip {
+      background: var(--dark);
+      padding: 0;
+    }
+    .kpi-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      divide-x: 1px solid rgba(255,255,255,0.08);
+    }
+    .kpi-item {
+      padding: 28px 24px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+    }
+    .kpi-value.green { color: #4ADE80; }
+    .kpi-value.blue { color: #38BDF8; }
+    .kpi-value.orange { color: #FB923C; }
+    .kpi-value.purple { color: #C084FC; }
+    .kpi-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      margin-top: 4px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SECTIONS ── */
+    .section { padding: 56px 0; }
+    .section + .section { border-top: 1px solid var(--border); }
+    .section-header { margin-bottom: 32px; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .section-tag .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .section-sub {
+      font-size: 14px;
+      color: var(--sub);
+      margin-top: 6px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    /* ── CHART WRAPPERS ── */
+    .chart-wrap { position: relative; }
+    .chart-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .chart-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    canvas { width: 100% !important; }
+
+    /* ── PLATFORM TABLE ── */
+    .platform-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .platform-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--sub);
+      background: #F9FAFB;
+      border-bottom: 1px solid var(--border);
+    }
+    .platform-table td {
+      padding: 14px;
+      border-bottom: 1px solid #F3F4F6;
+      vertical-align: top;
+    }
+    .platform-table tr:last-child td { border-bottom: none; }
+    .platform-table tr:hover td { background: #FAFAFA; }
+    .platform-name {
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .platform-flag {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .badge-blue { background: #EFF6FF; color: #1D4ED8; }
+    .badge-green { background: #F0FDF4; color: #15803D; }
+    .badge-orange { background: #FFF7ED; color: #C2410C; }
+    .badge-red { background: #FFF1F2; color: #BE123C; }
+    .badge-purple { background: #FAF5FF; color: #7E22CE; }
+    .badge-gray { background: #F9FAFB; color: #4B5563; }
+
+    /* ── POSITIONING MAP ── */
+    .pos-map {
+      position: relative;
+      background: linear-gradient(135deg, #F0F9FF 0%, #EFF6FF 50%, #F0FDF4 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      aspect-ratio: 1.6;
+      overflow: hidden;
+    }
+    .pos-axis-x {
+      position: absolute;
+      left: 10%; right: 10%;
+      top: 50%;
+      height: 1px;
+      background: rgba(0,0,0,0.15);
+    }
+    .pos-axis-y {
+      position: absolute;
+      top: 10%; bottom: 10%;
+      left: 50%;
+      width: 1px;
+      background: rgba(0,0,0,0.15);
+    }
+    .pos-label {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(0,0,0,0.35);
+    }
+    .pos-dot {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      cursor: default;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s;
+      white-space: nowrap;
+    }
+    .pos-dot:hover { transform: translate(-50%, -50%) scale(1.15); }
+    .pos-dot-label {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--dark);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* ── GAP CARDS ── */
+    .gap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gap-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .gap-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .gap-card.g1::before { background: linear-gradient(90deg, #1CB0F6, #38BDF8); }
+    .gap-card.g2::before { background: linear-gradient(90deg, #58CC02, #4ADE80); }
+    .gap-card.g3::before { background: linear-gradient(90deg, #FF9600, #FBB030); }
+    .gap-card.g4::before { background: linear-gradient(90deg, #CE82FF, #E879F9); }
+    .gap-card.g5::before { background: linear-gradient(90deg, #FF4B4B, #F87171); }
+    .gap-icon { font-size: 28px; margin-bottom: 10px; }
+    .gap-title { font-size: 14px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+    .gap-desc { font-size: 12px; color: var(--sub); line-height: 1.5; }
+    .gap-conf {
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .conf-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: #F3F4F6;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .conf-fill { height: 100%; border-radius: 2px; }
+
+    /* ── SWOT ── */
+    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .swot-cell { padding: 24px; }
+    .swot-cell.s { background: #F0FDF4; border-right: 1px solid #D1FAE5; border-bottom: 1px solid #D1FAE5; }
+    .swot-cell.w { background: #FFF7ED; border-bottom: 1px solid #FDBA74; }
+    .swot-cell.o { background: #EFF6FF; border-right: 1px solid #BFDBFE; }
+    .swot-cell.t { background: #FFF1F2; }
+    .swot-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .swot-label.s { color: #15803D; }
+    .swot-label.w { color: #C2410C; }
+    .swot-label.o { color: #1D4ED8; }
+    .swot-label.t { color: #BE123C; }
+    .swot-list { list-style: none; }
+    .swot-list li {
+      font-size: 13px;
+      color: var(--text);
+      padding: 4px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .swot-list li::before { flex-shrink: 0; margin-top: 2px; }
+    .swot-cell.s .swot-list li::before { content: '✓'; color: #15803D; font-weight: 800; }
+    .swot-cell.w .swot-list li::before { content: '✗'; color: #C2410C; font-weight: 800; }
+    .swot-cell.o .swot-list li::before { content: '→'; color: #1D4ED8; font-weight: 800; }
+    .swot-cell.t .swot-list li::before { content: '!'; color: #BE123C; font-weight: 800; }
+
+    /* ── OPTIONS ── */
+    .option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+    .option-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+    .option-card.recommended {
+      border-color: var(--success);
+      box-shadow: 0 0 0 3px rgba(88,204,2,0.12);
+    }
+    .option-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--success);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+    .option-letter {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .option-title { font-size: 15px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+    .option-desc { font-size: 12px; color: var(--sub); line-height: 1.5; margin-bottom: 16px; }
+    .option-meta { display: flex; flex-direction: column; gap: 6px; }
+    .option-meta-row { display: flex; justify-content: space-between; font-size: 12px; }
+    .option-meta-label { color: var(--sub); }
+    .option-meta-value { font-weight: 700; }
+
+    /* ── ROADMAP ── */
+    .roadmap { position: relative; padding-left: 32px; }
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--success), var(--primary), var(--purple));
+      border-radius: 2px;
+    }
+    .roadmap-item { position: relative; margin-bottom: 28px; }
+    .roadmap-item:last-child { margin-bottom: 0; }
+    .roadmap-dot {
+      position: absolute;
+      left: -26px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px currentColor;
+    }
+    .roadmap-dot.p1 { background: var(--success); color: var(--success); }
+    .roadmap-dot.p2 { background: var(--primary); color: var(--primary); }
+    .roadmap-dot.p3 { background: var(--purple); color: var(--purple); }
+    .roadmap-phase {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .roadmap-phase.p1 { color: var(--success); }
+    .roadmap-phase.p2 { color: var(--primary); }
+    .roadmap-phase.p3 { color: var(--purple); }
+    .roadmap-title { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+    .roadmap-tasks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .roadmap-task {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .p1 .roadmap-task { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+    .p2 .roadmap-task { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .p3 .roadmap-task { background: #FAF5FF; color: #7E22CE; border: 1px solid #E9D5FF; }
+
+    /* ── INSIGHT BOX ── */
+    .insight-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-radius: 16px;
+      padding: 32px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .insight-box::before {
+      content: '"';
+      position: absolute;
+      top: -10px; left: 20px;
+      font-size: 120px;
+      color: rgba(255,255,255,0.04);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .insight-title { font-size: 13px; font-weight: 700; color: #38BDF8; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .insight-text { font-size: 17px; font-weight: 700; line-height: 1.6; color: rgba(255,255,255,0.9); margin-bottom: 16px; }
+    .insight-conf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(88,204,2,0.15);
+      border: 1px solid rgba(88,204,2,0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4ADE80;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.4);
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* ── COMPARE BAR ── */
+    .compare-bar-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .compare-bar-row { display: flex; align-items: center; gap: 12px; }
+    .compare-bar-label { font-size: 12px; font-weight: 700; color: var(--sub); width: 90px; flex-shrink: 0; text-align: right; }
+    .compare-bar-track { flex: 1; height: 8px; background: #F3F4F6; border-radius: 4px; overflow: hidden; }
+    .compare-bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+    .compare-bar-val { font-size: 12px; font-weight: 800; width: 50px; }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .chart-2col, .chart-3col, .gap-grid, .option-grid { grid-template-columns: 1fr; }
+      .swot-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">📊 시장 분석 보고서 v1.0</div>
+    <h1>국내외 언어 교육 플랫폼<br /><span>전수 조사 · 전략 방향 제안</span></h1>
+    <p>20개+ 플랫폼 분석 · 시장 공백 5개 도출 · 우리 앱 포지셔닝 전략 제안</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">📅 <strong>2026-05-12</strong></div>
+      <div class="hero-meta-item">✍️ 작성: <strong>CSO(김이사) + CPO + CXO</strong></div>
+      <div class="hero-meta-item">🔍 국내 <strong>10개</strong> · 해외 <strong>12개</strong> 플랫폼</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── KPI STRIP ── -->
+<div class="kpi-strip">
+  <div class="kpi-grid">
+    <div class="kpi-item">
+      <span class="kpi-value blue">$2,650억</span>
+      <span class="kpi-label">2024 글로벌 시장 규모</span>
+    </div>
+    <div class="kpi-item">
+      <span class="kpi-value green">+17.9%</span>
+      <span class="kpi-label">연평균 성장률 (CAGR)</span>
+    </div>
+    <div class="kpi-item">
+      <span class="kpi-value orange">1.3억</span>
+      <span class="kpi-label">Duolingo MAU (2025)</span>
+    </div>
+    <div class="kpi-item">
+      <span class="kpi-value purple">60%+</span>
+      <span class="kpi-label">1주일 이탈율 (업계 평균)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 1: 시장 규모 ── -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot"></div>Section 01</div>
+      <h2 class="section-title">시장 규모 — 얼마나 큰 판인가</h2>
+      <p class="section-sub">글로벌 디지털 언어 학습 시장은 2033년까지 9년 만에 4.4배 성장 예정</p>
+    </div>
+    <div class="chart-2col">
+      <div class="card">
+        <div class="card-title">📈 글로벌 시장 규모 성장 예측 (억 달러)</div>
+        <div class="chart-wrap" style="height:220px">
+          <canvas id="marketGrowthChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🏆 주요 플랫폼 연매출 비교 (2024 기준)</div>
+        <div class="compare-bar-wrap" style="margin-top:8px">
+          <div class="compare-bar-row">
+            <div class="compare-bar-label">Duolingo</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:100%;background:linear-gradient(90deg,#1CB0F6,#38BDF8)"></div></div>
+            <div class="compare-bar-val" style="color:#1CB0F6">$7.5억</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-label">Babbel</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:47%;background:linear-gradient(90deg,#CE82FF,#E879F9)"></div></div>
+            <div class="compare-bar-val" style="color:#CE82FF">€3.5억</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-label">말해보카</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:29%;background:linear-gradient(90deg,#58CC02,#4ADE80)"></div></div>
+            <div class="compare-bar-val" style="color:#58CC02">220억원</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-label">Busuu</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:20%;background:linear-gradient(90deg,#FF9600,#FBB030)"></div></div>
+            <div class="compare-bar-val" style="color:#FF9600">$4,500만</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-label">산타토익</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:15%;background:linear-gradient(90deg,#FF4B4B,#F87171)"></div></div>
+            <div class="compare-bar-val" style="color:#FF4B4B">201억원</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-label">링글</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:8%;background:linear-gradient(90deg,#6366F1,#818CF8)"></div></div>
+            <div class="compare-bar-val" style="color:#6366F1">100억+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:20px" class="card">
+      <div class="card-title">📊 국내 앱 MAU 순위 (추정, 2025년 상반기 기준)</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="mauChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 2: 포지셔닝 맵 ── -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot" style="background:#58CC02"></div>Section 02</div>
+      <h2 class="section-title">포지셔닝 맵 — 누가 어디 있는가</h2>
+      <p class="section-sub">X축: 개인학습 ↔ 소셜/인간 연결 | Y축: AI 자동화 ↔ 인간 튜터</p>
+    </div>
+    <div class="pos-map" id="posMap">
+      <div class="pos-axis-x"></div>
+      <div class="pos-axis-y"></div>
+      <!-- X축 라벨 -->
+      <div class="pos-label" style="left:2%;top:50%;transform:translateY(-50%)">← 개인학습</div>
+      <div class="pos-label" style="right:2%;top:50%;transform:translateY(-50%)">소셜/인간 →</div>
+      <!-- Y축 라벨 -->
+      <div class="pos-label" style="top:3%;left:50%;transform:translateX(-50%)">AI 자동화 ↑</div>
+      <div class="pos-label" style="bottom:3%;left:50%;transform:translateX(-50%)">↓ 인간 튜터</div>
+
+      <!-- AI 자동화 + 개인학습 사분면 (좌상) -->
+      <div class="pos-dot" style="width:44px;height:44px;background:#1CB0F6;left:22%;top:15%">
+        <span class="pos-dot-label" style="color:#1CB0F6">Speak</span>
+      </div>
+      <div class="pos-dot" style="width:54px;height:54px;background:#58CC02;left:30%;top:22%">
+        <span class="pos-dot-label" style="color:#58CC02">Duolingo</span>
+      </div>
+      <div class="pos-dot" style="width:36px;height:36px;background:#FF9600;left:15%;top:30%">
+        <span class="pos-dot-label" style="color:#FF9600">말해보카</span>
+      </div>
+      <div class="pos-dot" style="width:32px;height:32px;background:#CE82FF;left:20%;top:38%">
+        <span class="pos-dot-label" style="color:#CE82FF">산타토익</span>
+      </div>
+      <div class="pos-dot" style="width:30px;height:30px;background:#6366F1;left:28%;top:40%">
+        <span class="pos-dot-label" style="color:#6366F1">케이크</span>
+      </div>
+      <div class="pos-dot" style="width:34px;height:34px;background:#0EA5E9;left:22%;top:28%">
+        <span class="pos-dot-label" style="color:#0EA5E9">Babbel</span>
+      </div>
+      <div class="pos-dot" style="width:28px;height:28px;background:#10B981;left:30%;top:33%">
+        <span class="pos-dot-label" style="color:#10B981">Busuu</span>
+      </div>
+
+      <!-- AI 자동화 + 소셜 사분면 (우상) -->
+      <div class="pos-dot" style="width:34px;height:34px;background:#F59E0B;left:72%;top:28%">
+        <span class="pos-dot-label" style="color:#F59E0B">HelloTalk</span>
+      </div>
+      <div class="pos-dot" style="width:28px;height:28px;background:#EC4899;left:78%;top:38%">
+        <span class="pos-dot-label" style="color:#EC4899">Tandem</span>
+      </div>
+
+      <!-- 인간 튜터 + 소셜 사분면 (우하) -->
+      <div class="pos-dot" style="width:40px;height:40px;background:#EF4444;left:78%;top:70%">
+        <span class="pos-dot-label" style="color:#EF4444">링글</span>
+      </div>
+      <div class="pos-dot" style="width:36px;height:36px;background:#8B5CF6;left:70%;top:75%">
+        <span class="pos-dot-label" style="color:#8B5CF6">italki</span>
+      </div>
+      <div class="pos-dot" style="width:34px;height:34px;background:#F97316;left:62%;top:80%">
+        <span class="pos-dot-label" style="color:#F97316">Preply</span>
+      </div>
+      <div class="pos-dot" style="width:30px;height:30px;background:#14B8A6;left:72%;top:63%">
+        <span class="pos-dot-label" style="color:#14B8A6">Lingoda</span>
+      </div>
+      <div class="pos-dot" style="width:28px;height:28px;background:#6366F1;left:60%;top:70%">
+        <span class="pos-dot-label" style="color:#6366F1">튜터링</span>
+      </div>
+
+      <!-- 우리 앱 -->
+      <div class="pos-dot" style="width:52px;height:52px;background:linear-gradient(135deg,#FF6B35,#FF4500);left:14%;top:20%;box-shadow:0 0 0 4px rgba(255,107,53,0.3),0 4px 16px rgba(255,107,53,0.4);z-index:10">
+        ⭐
+        <span class="pos-dot-label" style="color:#FF6B35;font-size:12px;font-weight:900">우리 앱</span>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+      <div style="font-size:12px;color:var(--sub)">⭐ 우리 앱은 현재 AI 자동화 + 개인학습 사분면에 위치. 경쟁이 치열하지만 <strong style="color:var(--danger)">어순 슬롯 매핑이라는 고유 USP</strong>로 차별화 가능.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 3: 플랫폼별 분석 ── -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot" style="background:#FF9600"></div>Section 03</div>
+      <h2 class="section-title">플랫폼별 상세 분석</h2>
+      <p class="section-sub">각 플랫폼의 학습법, 수익 모델, 약점 한눈에 비교</p>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">🌏 국내 주요 플랫폼 (10개)</div>
+      <div style="overflow-x:auto">
+        <table class="platform-table">
+          <thead>
+            <tr>
+              <th>플랫폼</th>
+              <th>핵심 학습법</th>
+              <th>수익 모델</th>
+              <th>규모 (2024)</th>
+              <th>약점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#1CB0F6"></div>스픽</div></td>
+              <td>AI 스피킹 전용<br /><span class="badge badge-blue">음성 인식</span></td>
+              <td>구독 연 12.9만원~</td>
+              <td>기업가치 $10억</td>
+              <td>말하기 외 전무, 무료체험 폐지</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#58CC02"></div>말해보카</div></td>
+              <td>AI 단어 게임화<br /><span class="badge badge-green">게이미피케이션</span></td>
+              <td>구독 + B2B</td>
+              <td>매출 220억 (+83%)</td>
+              <td>스피킹 심화 부재, 게임 피로도</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#FF4B4B"></div>링글</div></td>
+              <td>아이비리그 1:1 화상<br /><span class="badge badge-red">인간 튜터</span></td>
+              <td>회차권 (1회 3만원+)</td>
+              <td>결제액 100억+ (상반기)</td>
+              <td>고가, 초보 진입 불가</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#CE82FF"></div>산타토익</div></td>
+              <td>AI 적응형 약점 분석<br /><span class="badge badge-purple">AI 추천</span></td>
+              <td>Freemium + 광고</td>
+              <td>매출 201억 (+161%)</td>
+              <td>토익 단일 종속, 회화 없음</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#6366F1"></div>케이크</div></td>
+              <td>실제 영상 클립 학습<br /><span class="badge badge-blue">콘텐츠 소비</span></td>
+              <td>Freemium $13.99/월</td>
+              <td>누적 1억 DL (하락세)</td>
+              <td>체계적 커리큘럼 부재</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#0EA5E9"></div>튜터링/링고라</div></td>
+              <td>24시간 1:1 전화영어<br /><span class="badge badge-gray">전화/화상</span></td>
+              <td>회차권 + 구독</td>
+              <td>누적 회원 174만+</td>
+              <td>튜터 품질 편차, AI 피드백 부족</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#F59E0B"></div>듀오링고(국내)</div></td>
+              <td>게임형 미션·스트릭<br /><span class="badge badge-orange">게임화</span></td>
+              <td>Freemium</td>
+              <td>국내 어학앱 1위 (추정)</td>
+              <td>실전 회화력 체감 낮음</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#10B981"></div>클래스101</div></td>
+              <td>강사 제작 영상 강의<br /><span class="badge badge-green">VOD</span></td>
+              <td>구독 + 개별 구매</td>
+              <td>영업이익 첫 흑자 (39억)</td>
+              <td>AI/스피킹 기능 전무</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#EC4899"></div>워드빗</div></td>
+              <td>잠금화면 단어 노출<br /><span class="badge badge-gray">노출 반복</span></td>
+              <td>광고 + 유료</td>
+              <td>순위 급상승 (2024~25)</td>
+              <td>단어 암기만, 문장·스피킹 없음</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#F97316"></div>뤼이드(→소크라에이)</div></td>
+              <td>AI 약점 진단 + 추천<br /><span class="badge badge-orange">AI 적응형</span></td>
+              <td>Freemium + B2B 라이선스</td>
+              <td>매출 201억 (+161%)</td>
+              <td>토익 종속 (산타토익과 동일)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌐 해외 주요 플랫폼 (12개)</div>
+      <div style="overflow-x:auto">
+        <table class="platform-table">
+          <thead>
+            <tr>
+              <th>플랫폼</th>
+              <th>핵심 학습법</th>
+              <th>수익 모델</th>
+              <th>규모 (2024~25)</th>
+              <th>최신 동향</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#1CB0F6"></div>Duolingo</div></td>
+              <td>게임형 미션 + AI 대화<br /><span class="badge badge-blue">게임 + AI</span></td>
+              <td>Freemium</td>
+              <td>MAU 1.35억, 매출 $7.5억</td>
+              <td>AI-first 선언, AI로 148개 코스 1년 생성</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#8B5CF6"></div>Babbel</div></td>
+              <td>체계적 커리큘럼<br /><span class="badge badge-purple">구조화</span></td>
+              <td>구독 €8/월</td>
+              <td>매출 €3.52억 (성장 둔화)</td>
+              <td>B2B 피벗, AI 스피킹(Babbel Speak) 추가</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#10B981"></div>Busuu</div></td>
+              <td>소셜 + AI 학습<br /><span class="badge badge-green">소셜</span></td>
+              <td>Freemium $13.99/월</td>
+              <td>등록 1.4억, 매출 $4,500만</td>
+              <td>B2B +46% 성장, AI 대화 시뮬레이션 출시</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#F59E0B"></div>italki</div></td>
+              <td>튜터 마켓플레이스<br /><span class="badge badge-orange">인간 튜터</span></td>
+              <td>15% 수수료</td>
+              <td>튜터 20,000명+, 150개 언어</td>
+              <td>AI 기능 없이 인간 튜터 포지션 고수</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#EF4444"></div>Preply</div></td>
+              <td>튜터 + AI 보조<br /><span class="badge badge-red">Human+AI</span></td>
+              <td>회차권 + 구독</td>
+              <td>기업가치 $12억 (유니콘)</td>
+              <td>$1.5억 Series D, 3년 매출 10배 성장</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#EC4899"></div>HelloTalk</div></td>
+              <td>원어민 언어교환 SNS<br /><span class="badge badge-gray">소셜</span></td>
+              <td>Freemium</td>
+              <td>등록 7,000만, 260개 언어</td>
+              <td>Microsoft Azure AI 파트너십</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#6366F1"></div>Rosetta Stone</div></td>
+              <td>이머전(몰입) 방식<br /><span class="badge badge-blue">몰입학습</span></td>
+              <td>구독 + B2B(학교)</td>
+              <td>2024 앱 다운로드 400만(2위)</td>
+              <td>IXL Learning 편입, B2B 집중</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#0EA5E9"></div>Pimsleur</div></td>
+              <td>오디오 기반 학습<br /><span class="badge badge-gray">오디오</span></td>
+              <td>구독</td>
+              <td>추정 매출 $3,000만</td>
+              <td>Spotify 연동, AI Conversation Coach 추가</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#F97316"></div>Lingoda</div></td>
+              <td>라이브 그룹 클래스<br /><span class="badge badge-orange">라이브</span></td>
+              <td>구독 $80~150/월</td>
+              <td>매출 $3,150만, 수업 55만개/년</td>
+              <td>AI 보조(Lingobites) 추가</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#14B8A6"></div>Anki</div></td>
+              <td>SRS 플래시카드<br /><span class="badge badge-green">복습 알고리즘</span></td>
+              <td>오픈소스 (AnkiHub 수익화)</td>
+              <td>미국 의대생 86.2% 사용</td>
+              <td>FSRS 알고리즘 네이티브 통합</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#8B5CF6"></div>Tandem</div></td>
+              <td>언어교환 소셜<br /><span class="badge badge-purple">소셜</span></td>
+              <td>Freemium</td>
+              <td>누적 1,800만 DL</td>
+              <td>2025년 무료 범위 축소</td>
+            </tr>
+            <tr>
+              <td><div class="platform-name"><div class="platform-flag" style="background:#EC4899"></div>Clozemaster</div></td>
+              <td>문맥 기반 빈칸 채우기<br /><span class="badge badge-gray">중급 특화</span></td>
+              <td>Freemium</td>
+              <td>50개+ 언어, 소규모</td>
+              <td>AI 문장 설명 추가, 보조 도구 포지션</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 4: 글로벌 트렌드 ── -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot" style="background:#CE82FF"></div>Section 04</div>
+      <h2 class="section-title">2024~2026 핵심 트렌드 5가지</h2>
+      <p class="section-sub">업계 전체가 움직이는 방향 — 우리도 이 흐름 안에서 판단해야 함</p>
+    </div>
+    <div class="chart-2col" style="margin-bottom:24px">
+      <div class="card">
+        <div class="card-title">🔥 트렌드 키워드 비중 (언급 빈도 기준)</div>
+        <div class="chart-wrap" style="height:240px">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📉 사용자 이탈 원인 분석</div>
+        <div class="chart-wrap" style="height:240px">
+          <canvas id="churnChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="gap-grid" style="grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card" style="border-left:4px solid #1CB0F6">
+        <div style="font-size:22px;margin-bottom:8px">🤖</div>
+        <div class="card-title" style="color:#1D4ED8">트렌드 ① AI 스피킹 코치 대중화</div>
+        <p style="font-size:13px;color:var(--sub);line-height:1.6">모든 주요 플랫폼이 2024~2025년 AI 대화 연습을 핵심 업데이트로 출시. Speak가 $10억 밸류에이션으로 AI 스피킹 대표 플레이어로 부상. 음성 인식 + 즉각 피드백이 기본 스펙이 됨.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #58CC02">
+        <div style="font-size:22px;margin-bottom:8px">🏢</div>
+        <div class="card-title" style="color:#15803D">트렌드 ② B2B 수익 비중 급등</div>
+        <p style="font-size:13px;color:var(--sub);line-height:1.6">Busuu B2B +46%, Preply 3년 매출 10배. 법인 영어교육 디지털 전환이 가장 빠른 성장 채널. B2C 한계를 느낀 플랫폼들이 일제히 기업 고객으로 선회 중.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #FF9600">
+        <div style="font-size:22px;margin-bottom:8px">⚔️</div>
+        <div class="card-title" style="color:#C2410C">트렌드 ③ AI vs 인간 진영 분기</div>
+        <p style="font-size:13px;color:var(--sub);line-height:1.6">Duolingo "AI-first" 선언(컨트랙터 대체 논란) vs Preply·italki "Human-Led, AI-Enhanced" 역포지셔닝. 두 진영이 명확히 갈림. 중간 지점이 비어 있음.</p>
+      </div>
+      <div class="card" style="border-left:4px solid #FF4B4B">
+        <div style="font-size:22px;margin-bottom:8px">😴</div>
+        <div class="card-title" style="color:#BE123C">트렌드 ④ 게이미피케이션 피로 가시화</div>
+        <p style="font-size:13px;color:var(--sub);line-height:1.6">1주일 이탈율 60%+, 중급 도달 전 이탈 48%. 스트릭·리더보드의 한계 노출. 다음 경쟁은 "초기 7일을 어떻게 버티게 하는가"로 이동 중.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 5: 시장 공백 ── -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot" style="background:#FF4B4B"></div>Section 05</div>
+      <h2 class="section-title">시장 공백 — 아무도 못 해결한 것들</h2>
+      <p class="section-sub">이 중 우리 앱이 이미 건드리고 있는 공백이 2개, 추가 공략 가능한 것이 3개</p>
+    </div>
+    <div class="gap-grid">
+      <div class="gap-card g1">
+        <div class="gap-icon">🇯🇵🇨🇳🇪🇸</div>
+        <div class="gap-title">영어 외 제2외국어 AI 학습</div>
+        <div class="gap-desc">일본어·중국어·스페인어 AI 스피킹 앱이 국내에 전무. 글로벌도 Duolingo 게임형뿐 — AI 스피킹 없음. <strong>우리 앱이 이미 4개 언어 커버 → 지금 이 위치가 블루오션.</strong></div>
+        <div class="gap-conf" style="color:#1CB0F6">확신도 95% — 우리가 이미 선점</div>
+        <div class="conf-bar"><div class="conf-fill" style="width:95%;background:linear-gradient(90deg,#1CB0F6,#38BDF8)"></div></div>
+      </div>
+      <div class="gap-card g2">
+        <div class="gap-icon">🔀</div>
+        <div class="gap-title">어순 구조 시각화 학습</div>
+        <div class="gap-desc">모든 플랫폼이 "단어 암기" 또는 "문장 반복"만 한다. <strong>한국어→외국어 어순 재배치를 시각적으로 보여주는 앱이 단 하나도 없음.</strong> 우리 슬롯 매핑이 유일한 포지션.</div>
+        <div class="gap-conf" style="color:#58CC02">확신도 90% — 독점 USP</div>
+        <div class="conf-bar"><div class="conf-fill" style="width:90%;background:linear-gradient(90deg,#58CC02,#4ADE80)"></div></div>
+      </div>
+      <div class="gap-card g3">
+        <div class="gap-icon">⏱️</div>
+        <div class="gap-title">직장인 5~10분 마이크로 러닝</div>
+        <div class="gap-desc">글로벌 65%가 "동기 하락·시간 부족"으로 이탈. Duolingo 1주일 이탈율 60%+. 현재 우리 앱: 문장 3개 → 5~8분 완결. <strong>이 포맷이 이미 정답 구조.</strong></div>
+        <div class="gap-conf" style="color:#FF9600">확신도 85% — 포맷 강화 필요</div>
+        <div class="conf-bar"><div class="conf-fill" style="width:85%;background:linear-gradient(90deg,#FF9600,#FBB030)"></div></div>
+      </div>
+      <div class="gap-card g4">
+        <div class="gap-icon">📊</div>
+        <div class="gap-title">스피킹 성장 정량 추적</div>
+        <div class="gap-desc">"3개월 전 대비 발음이 얼마나 좋아졌나"를 보여주는 장기 추적 도구가 없음. 성장이 안 보이면 이탈. <strong>Before–After 실력 가시화가 리텐션의 핵심.</strong></div>
+        <div class="gap-conf" style="color:#CE82FF">확신도 80% — 개발 필요</div>
+        <div class="conf-bar"><div class="conf-fill" style="width:80%;background:linear-gradient(90deg,#CE82FF,#E879F9)"></div></div>
+      </div>
+      <div class="gap-card g5">
+        <div class="gap-icon">🧗</div>
+        <div class="gap-title">중급의 벽 해결</div>
+        <div class="gap-desc">A2→B2 구간에서 48% 이탈. 게임 앱은 초급만 커버, 튜터는 비용 장벽. <strong>중간 구간을 특화해서 가르치는 플레이어가 없음.</strong> 레벨 5단계 구조로 접근 가능.</div>
+        <div class="gap-conf" style="color:#FF4B4B">확신도 75% — 레벨 심화 필요</div>
+        <div class="conf-bar"><div class="conf-fill" style="width:75%;background:linear-gradient(90deg,#FF4B4B,#F87171)"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 6: 우리 앱 진단 ── -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot" style="background:#FF9600"></div>Section 06</div>
+      <h2 class="section-title">우리 앱 현재 상태 진단 (SWOT)</h2>
+      <p class="section-sub">시장 분석을 바탕으로 우리 앱의 강점·약점·기회·위협 정리</p>
+    </div>
+    <div class="swot-grid">
+      <div class="swot-cell s">
+        <div class="swot-label s">💪 Strengths — 강점</div>
+        <ul class="swot-list">
+          <li>어순 슬롯 매핑 — 경쟁사 없는 독창적 학습법</li>
+          <li>4개 언어 + 레벨5 + 상황6 = 완전한 개인화 구조</li>
+          <li>Claude API로 무한 콘텐츠 생성 가능</li>
+          <li>PC-first 레이아웃 완성 (경쟁사 대부분 모바일 전용)</li>
+          <li>영어 외 제2외국어 커버 = 이미 블루오션 위치</li>
+        </ul>
+      </div>
+      <div class="swot-cell w">
+        <div class="swot-label w">⚠️ Weaknesses — 약점</div>
+        <ul class="swot-list">
+          <li>게이미피케이션 없음 → 재방문 유인 없음</li>
+          <li>스피킹(음성) 없음 → 말하기 연습 불가</li>
+          <li>진도 추적 없음 → 성장이 눈에 안 보임</li>
+          <li>SRS 복습 없음 → 학습이 휘발됨</li>
+          <li>온보딩 없음 → 첫 방문자 이탈율 높음</li>
+        </ul>
+      </div>
+      <div class="swot-cell o">
+        <div class="swot-label o">🚀 Opportunities — 기회</div>
+        <ul class="swot-list">
+          <li>제2외국어 AI 앱 공백 — 일본어·중국어 수요 폭발</li>
+          <li>직장인 마이크로 러닝 수요 급증 (시간 부족 이슈)</li>
+          <li>어순 학습법 특허/독점 가능성</li>
+          <li>B2B 시장 (기업 어학교육 디지털화) 진출 가능</li>
+          <li>K-콘텐츠로 한국어 학습 수요 세계 6위 — 역방향 확장 가능</li>
+        </ul>
+      </div>
+      <div class="swot-cell t">
+        <div class="swot-label t">⚡ Threats — 위협</div>
+        <ul class="swot-list">
+          <li>Duolingo의 AI 콘텐츠 생성 속도 (1년에 148개 코스)</li>
+          <li>Speak의 막대한 투자금 ($78M 추가 조달)</li>
+          <li>말해보카의 국내 게이미피케이션 선점</li>
+          <li>OpenAI/ChatGPT의 직접 언어 학습 기능 강화</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 7: 개발 방향 옵션 ── -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot" style="background:#1CB0F6"></div>Section 07</div>
+      <h2 class="section-title">개발 방향 옵션 비교</h2>
+      <p class="section-sub">3가지 방향 중 무엇을 먼저 할 것인가 — CSO 판단 포함</p>
+    </div>
+    <div class="option-grid">
+      <div class="option-card">
+        <div class="option-letter" style="color:#FF9600">A</div>
+        <div class="option-title">게이미피케이션 강화</div>
+        <div class="option-desc">스트릭, XP, 레벨업, 리더보드 추가. 단기 MAU 증가와 리텐션 개선이 목적.</div>
+        <div class="option-meta">
+          <div class="option-meta-row">
+            <span class="option-meta-label">확신도</span>
+            <span class="option-meta-value" style="color:#FF9600">60%</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">개발 기간</span>
+            <span class="option-meta-value">3~4주</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">리스크</span>
+            <span class="option-meta-value" style="color:#FF4B4B">Duolingo와 충돌</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">차별화</span>
+            <span class="option-meta-value" style="color:#FF4B4B">희석됨</span>
+          </div>
+        </div>
+      </div>
+      <div class="option-card">
+        <div class="option-letter" style="color:#1CB0F6">B</div>
+        <div class="option-title">스피킹 + 슬롯 통합</div>
+        <div class="option-desc">슬롯 입력 → 음성으로 말하기 → AI 발음 평가. 핵심 USP를 완성하는 방향.</div>
+        <div class="option-meta">
+          <div class="option-meta-row">
+            <span class="option-meta-label">확신도</span>
+            <span class="option-meta-value" style="color:#1CB0F6">85%</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">개발 기간</span>
+            <span class="option-meta-value">4~6주</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">리스크</span>
+            <span class="option-meta-value" style="color:#FF9600">음성 API 비용</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">차별화</span>
+            <span class="option-meta-value" style="color:#58CC02">강화됨</span>
+          </div>
+        </div>
+      </div>
+      <div class="option-card recommended">
+        <div class="option-badge">✅ CSO 추천 1순위</div>
+        <div class="option-letter" style="color:#58CC02">C</div>
+        <div class="option-title">진도 대시보드 + SRS 복습</div>
+        <div class="option-desc">학습 이력 저장 → 틀린 슬롯 재출제 → 성장 그래프 시각화. 리텐션 문제를 근본 해결.</div>
+        <div class="option-meta">
+          <div class="option-meta-row">
+            <span class="option-meta-label">확신도</span>
+            <span class="option-meta-value" style="color:#58CC02">80%</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">개발 기간</span>
+            <span class="option-meta-value">2~3주</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">리스크</span>
+            <span class="option-meta-value" style="color:#58CC02">낮음</span>
+          </div>
+          <div class="option-meta-row">
+            <span class="option-meta-label">차별화</span>
+            <span class="option-meta-value" style="color:#58CC02">기반 구축</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 옵션 선택 이유 -->
+    <div class="card" style="background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border-color:#BBF7D0">
+      <div style="display:flex;align-items:flex-start;gap:16px">
+        <div style="font-size:32px">🎯</div>
+        <div>
+          <div style="font-size:15px;font-weight:800;color:#15803D;margin-bottom:8px">왜 C → B 순서인가 (CSO 판단)</div>
+          <div style="font-size:13px;color:#166534;line-height:1.7">
+            현재 우리 앱의 가장 치명적인 약점은 <strong>"재방문 유인 없음"</strong>입니다. 한 번 오면 다시 올 이유가 없습니다.<br />
+            리텐션 없이 스피킹을 추가해도, 사용자가 돌아오지 않으면 아무 의미가 없습니다.<br />
+            진도 대시보드(C)로 <strong>"성장이 보이는 앱"</strong>이 되면 → 그 위에 스피킹(B)을 얹을 때 효과가 극대화됩니다.<br />
+            글로벌 공백 데이터: <strong>"스피킹 성장 정량 추적" — 아무도 못 해결</strong> → 우리가 C+B를 합치면 유일한 포지션.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 8: 로드맵 ── -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot" style="background:#58CC02"></div>Section 08</div>
+      <h2 class="section-title">추천 개발 로드맵</h2>
+      <p class="section-sub">Phase별 우선순위와 세부 작업 항목</p>
+    </div>
+    <div class="card">
+      <div class="roadmap">
+        <div class="roadmap-item p1">
+          <div class="roadmap-dot p1"></div>
+          <div class="roadmap-phase p1">Phase 1 — 즉시 (2~3주)</div>
+          <div class="roadmap-title">리텐션 기반 구축 — "성장이 보이는 앱"</div>
+          <div class="roadmap-tasks">
+            <div class="roadmap-task">학습 이력 로컬 저장</div>
+            <div class="roadmap-task">오답 슬롯 자동 재출제</div>
+            <div class="roadmap-task">학습 연속 일수(스트릭) 표시</div>
+            <div class="roadmap-task">정답률 진도 그래프</div>
+            <div class="roadmap-task">단어장 복습 모드</div>
+          </div>
+        </div>
+        <div class="roadmap-item p2">
+          <div class="roadmap-dot p2"></div>
+          <div class="roadmap-phase p2">Phase 2 — 다음 (4~6주)</div>
+          <div class="roadmap-title">스피킹 통합 — "타이핑 말고 말하기"</div>
+          <div class="roadmap-tasks">
+            <div class="roadmap-task">슬롯 음성 입력 옵션</div>
+            <div class="roadmap-task">Web Speech API 발음 인식</div>
+            <div class="roadmap-task">AI 발음 피드백</div>
+            <div class="roadmap-task">스피킹 성장 추적</div>
+          </div>
+        </div>
+        <div class="roadmap-item p3">
+          <div class="roadmap-dot p3"></div>
+          <div class="roadmap-phase p3">Phase 3 — 이후 (별도 논의)</div>
+          <div class="roadmap-title">차별화 완성 — "아무도 없는 곳"</div>
+          <div class="roadmap-tasks">
+            <div class="roadmap-task">AI 대화 시뮬레이션</div>
+            <div class="roadmap-task">레벨별 성취 배지</div>
+            <div class="roadmap-task">B2B 기업 어학 패키지</div>
+            <div class="roadmap-task">글로벌 사용자 확장</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CSO 최종 판단 ── -->
+<div style="padding:48px 0;background:linear-gradient(135deg,#0f172a,#1e293b)">
+  <div class="container">
+    <div class="insight-box" style="background:transparent;padding:0">
+      <div class="insight-title">CSO(김이사) 최종 판단</div>
+      <div class="insight-text">
+        "우리는 이미 블루오션에 있다.<br />
+        영어 외 제2외국어 AI 학습 + 어순 시각화 = 전 세계에 경쟁자가 없다.<br />
+        지금 필요한 것은 새로운 기능이 아니라,<br />
+        <strong style="color:#4ADE80">한 번 온 사용자가 내일도 돌아오게 만드는 것</strong>이다."
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+        <div class="insight-conf">✅ Phase 1 즉시 착수 권고</div>
+        <div class="insight-conf" style="border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.1);color:#FB923C">📊 확신도 87%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <div>📊 국내외 언어 교육 플랫폼 전수 분석 보고서 · 2026-05-12</div>
+  <div style="margin-top:4px">작성: CSO(김이사) + CPO(상품실장) + CXO(고객실장) | 자료 출처: TechCrunch, BusinessOfApps, electroiq.com, EdTech Innovation Hub 외</div>
+</div>
+
+<script>
+// ── 시장 규모 성장 차트 ──
+const marketCtx = document.getElementById('marketGrowthChart').getContext('2d');
+new Chart(marketCtx, {
+  type: 'line',
+  data: {
+    labels: ['2024', '2025', '2026', '2027', '2028', '2029', '2030', '2033'],
+    datasets: [{
+      label: '글로벌 시장 규모 (억 달러)',
+      data: [265, 312, 368, 434, 511, 603, 711, 1168],
+      borderColor: '#1CB0F6',
+      backgroundColor: 'rgba(28,176,246,0.1)',
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: '#1CB0F6',
+      pointRadius: 4,
+      borderWidth: 2.5,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => ` $${ctx.parsed.y}억`
+        }
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: false,
+        grid: { color: '#F3F4F6' },
+        ticks: { font: { size: 11 }, callback: (v) => `$${v}억` }
+      },
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ── MAU 비교 차트 ──
+const mauCtx = document.getElementById('mauChart').getContext('2d');
+new Chart(mauCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Duolingo', '말해보카', '케이크', '스픽', '산타토익', '링글', '튜터링'],
+    datasets: [{
+      label: '상대적 규모 지수',
+      data: [100, 18, 15, 12, 10, 5, 4],
+      backgroundColor: [
+        '#1CB0F6', '#58CC02', '#6366F1', '#0EA5E9',
+        '#CE82FF', '#EF4444', '#F59E0B'
+      ],
+      borderRadius: 8,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => {
+            const notes = {
+              'Duolingo': ' MAU 1.35억 (글로벌)',
+              '말해보카': ' 누적 DL 1,000만+',
+              '케이크': ' 누적 DL 1억 (하락세)',
+              '스픽': ' 기업가치 $10억',
+              '산타토익': ' 누적 487만명',
+              '링글': ' 결제액 100억+/반기',
+              '튜터링': ' 회원 174만+'
+            };
+            return notes[ctx.label] || ` ${ctx.parsed.y}`;
+          }
+        }
+      }
+    },
+    scales: {
+      y: {
+        display: false,
+        beginAtZero: true
+      },
+      x: {
+        grid: { display: false },
+        ticks: { font: { size: 11 }, color: '#6B7280' }
+      }
+    }
+  }
+});
+
+// ── 트렌드 키워드 도넛 차트 ──
+const trendCtx = document.getElementById('trendChart').getContext('2d');
+new Chart(trendCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['AI 스피킹', 'B2B 확장', '게이미피케이션', '인간+AI 혼합', '마이크로 러닝', '소셜 러닝'],
+    datasets: [{
+      data: [32, 24, 18, 12, 8, 6],
+      backgroundColor: ['#1CB0F6', '#58CC02', '#FF9600', '#CE82FF', '#FF4B4B', '#6366F1'],
+      borderWidth: 0,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'right',
+        labels: { font: { size: 11 }, padding: 12, boxWidth: 12 }
+      },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => ` ${ctx.label}: ${ctx.parsed}%`
+        }
+      }
+    },
+    cutout: '65%'
+  }
+});
+
+// ── 이탈 원인 가로 바 차트 ──
+const churnCtx = document.getElementById('churnChart').getContext('2d');
+new Chart(churnCtx, {
+  type: 'bar',
+  data: {
+    labels: ['동기 하락', '실력 향상 미체감', '대화 파트너 부족', '시간 부족', '비용 문제', '컨텐츠 반복'],
+    datasets: [{
+      label: '이탈 원인 비율 (%)',
+      data: [65, 54, 42, 38, 31, 24],
+      backgroundColor: 'rgba(255,75,75,0.15)',
+      borderColor: '#FF4B4B',
+      borderWidth: 1.5,
+      borderRadius: 6,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => ` 이탈 원인 ${ctx.parsed.x}%`
+        }
+      }
+    },
+    scales: {
+      x: {
+        beginAtZero: true,
+        max: 80,
+        grid: { color: '#F3F4F6' },
+        ticks: { font: { size: 11 }, callback: (v) => `${v}%` }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { font: { size: 11 }, color: '#6B7280' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

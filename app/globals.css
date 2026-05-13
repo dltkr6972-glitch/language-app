@@ -1,0 +1,218 @@
+@import "tailwindcss";
+/* v2 */
+:root {
+  /* 브랜드 Indigo */
+  --primary: #4F46E5;
+  --primary-dark: #4338CA;
+  --primary-light: #EEF2FF;
+
+  /* 언어별 포인트 */
+  --en: #2563EB;
+  --jp: #DC2626;
+  --zh: #D97706;
+  --es: #7C3AED;
+
+  /* 텍스트 */
+  --text-primary: #1A1A1A;
+  --text-secondary: #6B6B6B;
+  --text-disabled: #B0B0B0;
+
+  /* 배경 */
+  --page: #FAF8F4;
+  --surface: #F5F3EF;
+  --elevated: #E8E5DF;
+  --border: #E8E5DF;
+
+  /* 피드백 */
+  --correct: #059669;
+  --correct-bg: #ECFDF5;
+  --wrong: #DC2626;
+  --wrong-bg: #FEF2F2;
+  --hint: #D97706;
+  --hint-bg: #FFFBEB;
+}
+
+html, body {
+  background: var(--page);
+  color: var(--text-primary);
+  font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Primary 버튼 — Flat Indigo */
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 16px 24px;
+  box-shadow: none;
+  transition: background 0.15s, opacity 0.1s;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:active { opacity: 0.92; }
+.btn-primary:disabled {
+  background: var(--border);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* 보조 버튼 */
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-primary);
+  font-weight: 700;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 22px;
+  box-shadow: none;
+  transition: border-color 0.15s, background 0.15s;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  border-color: #B0B0B0;
+  background: var(--surface);
+}
+
+/* 선택 카드 */
+.choice-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0px 1px 4px rgba(0,0,0,0.06);
+  transition: border-color 0.1s, box-shadow 0.1s;
+  cursor: pointer;
+}
+.choice-card:hover { border-color: #B0B0B0; }
+.choice-card.selected {
+  border-color: var(--en);
+  background: #EFF6FF;
+}
+
+/* ── Cadence-inspired typography ── */
+
+/* Serif italic accent for headings */
+.serif-italic {
+  font-family: 'Noto Serif KR', 'Noto Serif', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Eyebrow label — small muted uppercase above headings */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+/* Ghost button — transparent outlined */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 700;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+  line-height: 1;
+}
+.btn-ghost:hover {
+  background: var(--surface);
+  border-color: #B0B0B0;
+}
+.btn-ghost.danger {
+  color: var(--wrong);
+  border-color: #FCA5A5;
+}
+.btn-ghost.good {
+  color: var(--correct);
+  border-color: #6EE7B7;
+}
+
+/* Tabular numbers for stats */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Meta-stat row — editorial stat header */
+.meta-stat-row {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.meta-stat .v {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.meta-stat .v .unit {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+.meta-stat .k {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  letter-spacing: 0.03em;
+}
+
+/* Lesson row — episode-numbered list item */
+.lesson-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.lesson-row:last-child {
+  border-bottom: none;
+}
+.lesson-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.lesson-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+.lesson-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+/* Vocab SRS controls */
+.srs-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
