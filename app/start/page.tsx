@@ -74,7 +74,10 @@ export default function Home() {
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
       provider: "kakao",
-      options: { redirectTo: `${window.location.origin}/api/auth/callback` },
+      options: {
+        redirectTo: `${window.location.origin}/api/auth/callback`,
+        scopes: "profile_nickname profile_image",
+      },
     });
   };
 
