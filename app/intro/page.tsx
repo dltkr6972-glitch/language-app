@@ -34,7 +34,7 @@ function IntroView() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
+    const timeout = setTimeout(() => controller.abort(), 8000);
     fetch("/api/generate-intro", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -43,10 +43,17 @@ function IntroView() {
     })
       .then((r) => r.json())
       .then((d) => {
-        if (d.error) setError(d.error);
-        else setData(d);
+        if (d.error) {
+          setError(d.error);
+          setTimeout(() => router.push(learnUrl), 2000);
+        } else {
+          setData(d);
+        }
       })
-      .catch((e) => setError(e instanceof Error ? e.message : "네트워크 오류"))
+      .catch((e) => {
+        setError(e instanceof Error ? e.message : "네트워크 오류");
+        setTimeout(() => router.push(learnUrl), 2000);
+      })
       .finally(() => { clearTimeout(timeout); setLoading(false); });
     return () => { clearTimeout(timeout); controller.abort(); };
   }, [lang, level, situation]);
@@ -73,7 +80,7 @@ function IntroView() {
         <p className="text-base mb-2" style={{ color: "#1A1A1A", fontWeight: 800 }}>
           문법 안내를 불러오지 못했어요
         </p>
-        <p className="text-sm mb-6" style={{ color: "#6B6B6B" }}>학습은 바로 시작할 수 있어요</p>
+        <p className="text-sm mb-6" style={{ color: "#6B6B6B" }}>2초 후 자동으로 학습을 시작합니다</p>
         <button className="btn-primary mb-3" onClick={() => router.push(learnUrl)}>
           그냥 학습 시작
         </button>
