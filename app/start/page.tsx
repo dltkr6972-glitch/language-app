@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "../lib/supabase";
 import { migrateLocalToSupabase } from "../lib/supabaseSync";
+import { loadPrefs, savePrefs } from "../lib/prefs";
 import type { User } from "@supabase/supabase-js";
 
 type LangCode = "en" | "jp" | "zh" | "es";
@@ -49,6 +50,13 @@ export default function Home() {
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
+    const prefs = loadPrefs();
+    if (prefs) {
+      setLang(prefs.lang);
+      setLevel(prefs.level);
+      setSituation(prefs.situation);
+    }
+
     const supabase = createClient();
     supabase.auth.getUser().then(({ data }) => {
       if (data.user) {
@@ -81,6 +89,7 @@ export default function Home() {
 
   const handleStart = () => {
     if (!ready) return;
+    savePrefs({ lang: lang!, level: level!, situation: situation! });
     router.push(`/intro?lang=${lang}&level=${level}&situation=${situation}`);
   };
 

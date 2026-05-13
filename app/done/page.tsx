@@ -12,6 +12,7 @@ import {
   type SessionRecord,
 } from "../lib/history";
 import { loadVocab } from "../lib/vocab";
+import { savePrefs } from "../lib/prefs";
 
 const LANG_COLOR: Record<LangCode, { color: string; bg: string; name: string; flag: string }> = {
   en: { color: "#2563EB", bg: "#EFF6FF", name: "영어", flag: "🇺🇸" },
@@ -42,6 +43,7 @@ function DoneView() {
   const [todayPhrases, setTodayPhrases] = useState(0);
   const [vocabCount, setVocabCount] = useState(0);
   const [overcomeSlots, setOvercomeSlots] = useState<Array<{ ko: string; target: string }>>([]);
+  const [leveledUp, setLeveledUp] = useState(false);
 
   useEffect(() => {
     const history = loadHistory();
@@ -51,6 +53,12 @@ function DoneView() {
     const stats = calcTodayStats(history);
     setTodayPhrases(stats.phrasesToday);
     setVocabCount(loadVocab().length);
+
+    const sessionsAtLevel = history.filter((s) => s.lang === lang && s.level === level).length;
+    if (sessionsAtLevel === 3 && level < 5) {
+      savePrefs({ lang, level: level + 1, situation });
+      setLeveledUp(true);
+    }
 
     if (latest) {
       const overcome: Array<{ ko: string; target: string }> = [];
@@ -129,6 +137,18 @@ function DoneView() {
             </div>
           </div>
         </div>
+
+        {/* 레벨업 배너 */}
+        {leveledUp && (
+          <div className="mb-6 rounded-2xl p-5" style={{ background: "#EEF2FF", border: "1.5px solid #6366F1" }}>
+            <p className="text-sm mb-1" style={{ color: "#4338CA", fontWeight: 800 }}>
+              🎉 Lv.{level + 1}로 레벨업!
+            </p>
+            <p className="text-sm" style={{ color: "#1A1A1A", fontWeight: 700 }}>
+              {accent.name} Lv.{level}을 3번 완료했어요. 다음 학습부터 Lv.{level + 1}이 자동으로 설정됩니다.
+            </p>
+          </div>
+        )}
 
         {/* 극복한 슬롯 섹션 */}
         {overcomeSlots.length > 0 && (
