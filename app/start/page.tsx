@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { createClient } from "../lib/supabase";
+import { migrateLocalToSupabase } from "../lib/supabaseSync";
+import type { User } from "@supabase/supabase-js";
 
 type LangCode = "en" | "jp" | "zh" | "es";
 
@@ -43,6 +46,35 @@ export default function Home() {
   const [lang, setLang] = useState<LangCode | null>(null);
   const [level, setLevel] = useState<number | null>(null);
   const [situation, setSituation] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      if (data.user) {
+        setUser(data.user);
+        migrateLocalToSupabase();
+      }
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleKakaoLogin = async () => {
+    const supabase = createClient();
+    await supabase.auth.signInWithOAuth({
+      provider: "kakao",
+      options: { redirectTo: `${window.location.origin}/api/auth/callback` },
+    });
+  };
+
+  const handleLogout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    setUser(null);
+  };
 
   const ready = lang && level !== null && situation;
   const selectedLang = LANGUAGES.find((l) => l.code === lang);
@@ -86,6 +118,23 @@ export default function Home() {
               >
                 ⚙️
               </button>
+              {user ? (
+                <button
+                  onClick={handleLogout}
+                  className="text-xs px-2.5 py-1 rounded-full transition-colors"
+                  style={{ background: "#FEE2E2", color: "#991B1B", fontWeight: 800 }}
+                >
+                  로그아웃
+                </button>
+              ) : (
+                <button
+                  onClick={handleKakaoLogin}
+                  className="text-xs px-2.5 py-1 rounded-full transition-colors"
+                  style={{ background: "#FEE500", color: "#1A1A1A", fontWeight: 800 }}
+                >
+                  카카오 로그인
+                </button>
+              )}
               <span className="text-sm" style={{ color: "#6B6B6B", fontWeight: 700 }}>
                 {currentStep}/{totalSteps}
               </span>

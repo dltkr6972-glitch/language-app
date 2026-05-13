@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { LangCode, VocabEntry } from "../lib/types";
 import { LANG_META } from "../lib/lang";
 import { loadVocab, removeFromVocab, addToVocab } from "../lib/vocab";
+import { upsertVocabToSupabase, removeVocabFromSupabase, loadVocabFromSupabase } from "../lib/supabaseSync";
 
 type Filter = "all" | LangCode;
 
@@ -14,7 +15,13 @@ export default function VocabPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
 
-  useEffect(() => setItems(loadVocab()), []);
+  useEffect(() => {
+    const local = loadVocab();
+    setItems(local);
+    loadVocabFromSupabase().then((remote) => {
+      if (remote.length > 0) setItems(remote);
+    });
+  }, []);
 
   const filtered = useMemo(() => {
     return items.filter((v) => {
@@ -35,11 +42,13 @@ export default function VocabPage() {
 
   const handleRemove = (v: VocabEntry) => {
     removeFromVocab(v.ko, v.target, v.lang);
+    removeVocabFromSupabase(v.ko, v.target, v.lang);
     setItems(loadVocab());
   };
 
   const handleReview = (v: VocabEntry) => {
     addToVocab(v.ko, v.target, v.lang);
+    upsertVocabToSupabase({ ...v, reviewCount: v.reviewCount + 1 });
     setItems(loadVocab());
   };
 

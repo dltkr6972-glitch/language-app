@@ -6,6 +6,7 @@ import type { LangCode, Phrase } from "../lib/types";
 import { loadCachedPhrases, saveCachedPhrases, clearCachedPhrases } from "../lib/phrases-cache";
 import { addToVocab, loadVocab } from "../lib/vocab";
 import { saveSession, getLastSlotResult, type PhraseResult } from "../lib/history";
+import { syncSessionToSupabase } from "../lib/supabaseSync";
 
 const LANG_COLOR: Record<LangCode, { color: string; bg: string; name: string }> = {
   en: { color: "#2563EB", bg: "#EFF6FF", name: "영어" },
@@ -252,14 +253,16 @@ function Session({
     if (idx < phrases.length - 1) {
       setIdx((i) => i + 1);
     } else {
-      saveSession({
+      const session = {
         id: `${lang}-${level}-${situation}-${Date.now()}`,
         lang,
         level,
         situation,
         completedAt: Date.now(),
         phrases: sessionPhraseResults,
-      });
+      };
+      saveSession(session);
+      syncSessionToSupabase(session);
       router.push(`/done?lang=${lang}&level=${level}&situation=${situation}`);
     }
   };
